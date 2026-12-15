@@ -15,7 +15,7 @@ export default function App() {
     <LangCtx.Provider value={lang}>
       <Nav setLang={setLang} />
       <main><Hero /><SamaGarab /><AgriNova /><Projects /><Skills /><Journey /><Contact /></main>
-      <footer className="border-t border-line px-5 py-8 text-center text-sm text-mut">© 2026 Awa Niass · Dakar</footer>
+      <footer className="border-t border-line px-5 py-8 text-center text-sm text-mut">© 2026 Awa Seyni Niass · Dakar</footer>
     </LangCtx.Provider>
   )
 }

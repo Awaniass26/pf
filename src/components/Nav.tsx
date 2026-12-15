@@ -9,7 +9,7 @@ export default function Nav({ setLang }: { setLang: (l: Lang) => void }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <nav aria-label="Navigation principale" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-        <a href="#top" className="font-display text-lg font-semibold">Awa Niass</a>
+        <a href="#top" className="font-display text-lg font-semibold">Awa Seyni Niass</a>
         <div className="hidden items-center gap-6 text-sm md:flex">
           {items.map(([id, fr, en]) => <a key={id} href={`#${id}`} className="text-mut hover:text-em transition-colors">{lang === 'fr' ? fr : en}</a>)}
           <button className={btn} onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} aria-label="Changer de langue / Switch language">{lang === 'fr' ? 'EN' : 'FR'}</button>

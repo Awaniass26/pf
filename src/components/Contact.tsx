@@ -6,8 +6,8 @@ import { LINKS } from '../data'
 import { GLASS } from './ui'
 import Section from './Section'
 
-/** Clé publique Web3Forms (voir README). Sans clé, le formulaire retombe sur l'ouverture du client mail. */
-const KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+/** Clé d'accès Web3Forms : publique par conception (elle ne permet que d'envoyer vers ta boîte). Surchargée par VITE_WEB3FORMS_KEY si définie. */
+const KEY: string | undefined = import.meta.env.VITE_WEB3FORMS_KEY || '83e59d29-bc5f-4721-aab0-3adb28bb4251'
 type State = { kind: 'idle' | 'sending' | 'ok' | 'error'; msg?: Bi }
 
 export default function Contact() {
@@ -26,10 +26,10 @@ export default function Contact() {
     }
     setSt({ kind: 'sending' })
     try {
-      const r = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: KEY, subject: `Portfolio — message de ${nom}`, from_name: 'Portfolio Awa Niass', name: nom, email: mail, message: texte }),
-      })
+      // FormData (requête « simple ») : pas de pré-vérification CORS, contrairement au JSON
+      const body = new FormData()
+      Object.entries({ access_key: KEY, subject: `Portfolio — message de ${nom}`, from_name: 'Portfolio Awa Seyni Niass', name: nom, email: mail, message: texte }).forEach(([k, v]) => body.append(k, v))
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body })
       const d = await r.json().catch(() => ({}))
       if (!r.ok || !d.success) throw new Error(d.message || r.statusText)
       form.reset(); setSt({ kind: 'ok', msg: { fr: 'Merci ! Votre message est bien parti, je vous réponds rapidement.', en: 'Thank you! Your message has been sent, I’ll reply soon.' } })

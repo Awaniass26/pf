@@ -14,9 +14,9 @@ export default function Hero() {
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>
           {t({ fr: 'Disponible pour opportunités Data & IA • Dakar / Remote', en: 'Open to Data & AI opportunities • Dakar / Remote' })}
         </motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
-          Awa Niass<span className="text-em">.</span><br />
-          <span className="text-balance text-3xl font-bold sm:text-5xl">{t({ fr: 'Data Scientist & solutions IA', en: 'Data Scientist & AI solutions' })}</span>
+        <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+          Awa Seyni Niass<span className="text-em">.</span><br />
+          <span className="mt-3 block text-balance text-3xl font-bold leading-[1.1] sm:text-5xl">Data Analyst &amp; AI/ML Engineer Enthusiast</span>
         </motion.h1>
         <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400">{t({ fr: 'Je transforme les données en solutions intelligentes, adaptées aux réalités du Sénégal : détection de fraude, IA vocale, tableaux de bord. Je prototype et déploie mes modèles de bout en bout.', en: 'I turn data into intelligent solutions built for Senegal’s realities: fraud detection, voice AI, dashboards. I prototype and deploy my models end to end.' })}</p>
         <p className="mt-3 text-sm text-mut">Master 2 Data &amp; IA · ISM Dakar</p>
