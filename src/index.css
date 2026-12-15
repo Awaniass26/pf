@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:root{--bg:#F8FAFC;--ink:#101B2D;--mut:#5B6678;--em:#0B9A6B;--card:#fff;--line:#dde3ec}
+:root[data-theme=dark]{--bg:#101B2D;--ink:#F8FAFC;--mut:#9AA6BA;--em:#10B981;--card:#15233a;--line:#25344d}
+@theme inline{--color-bg:var(--bg);--color-ink:var(--ink);--color-mut:var(--mut);--color-em:var(--em);--color-card:var(--card);--color-line:var(--line);--font-display:"Plus Jakarta Sans",Manrope,system-ui,sans-serif;--font-sans:Manrope,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+/* Halos très discrets : donnent de la matière au flou des cartes « verre » */
+body{background:radial-gradient(60rem 40rem at 0% 10%,color-mix(in oklab,var(--em) 7%,transparent),transparent 70%),radial-gradient(50rem 36rem at 100% 55%,color-mix(in oklab,#3B82F6 6%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+.font-display{letter-spacing:-0.025em}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
