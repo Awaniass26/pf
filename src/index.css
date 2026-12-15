@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 :root{--bg:#F8FAFC;--ink:#101B2D;--mut:#5B6678;--em:#0B9A6B;--card:#fff;--line:#dde3ec}
-:root[data-theme=dark]{--bg:#101B2D;--ink:#F8FAFC;--mut:#9AA6BA;--em:#10B981;--card:#15233a;--line:#25344d}
+:root[data-theme=dark]{--bg:#090D16;--ink:#F1F5F9;--mut:#94A3B8;--em:#10B981;--card:#111827;--line:#1F2937}
 @theme inline{--color-bg:var(--bg);--color-ink:var(--ink);--color-mut:var(--mut);--color-em:var(--em);--color-card:var(--card);--color-line:var(--line);--font-display:"Plus Jakarta Sans",Manrope,system-ui,sans-serif;--font-sans:Manrope,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 /* Halos très discrets : donnent de la matière au flou des cartes « verre » */

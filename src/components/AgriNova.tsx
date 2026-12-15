@@ -65,7 +65,7 @@ export default function AgriNova() {
       </div>
 
       <motion.ol variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {pillars.map(({ Icon, h, p }) => <motion.li key={h.en} variants={item} whileHover={{ y: -5 }} className={card}><Icon className="text-[#4ADE80]" size={22} /><h4 className="mt-2 font-display text-xl">{t(h)}</h4><p className="mt-1 text-sm opacity-75">{t(p)}</p></motion.li>)}
+        {pillars.map(({ Icon, h, p }) => <motion.li key={h.en} variants={item} whileHover={{ y: -4 }} className={card}><Icon className="text-[#4ADE80]" size={22} /><h4 className="mt-2 font-display text-xl">{t(h)}</h4><p className="mt-1 text-sm opacity-75">{t(p)}</p></motion.li>)}
       </motion.ol>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">

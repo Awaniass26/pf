@@ -6,7 +6,7 @@ export const LINKS = {
   cv: '/CV_Awa_Seyni_Niass.pdf',
 }
 export type Status = 'done' | 'progress' | 'experimental'
-export type Cat = 'ml' | 'bi' | 'fintech' | 'dev' | 'design'
+export type Cat = 'ml' | 'bi' | 'fintech' | 'dev'
 export interface Figure { src: string; alt: Bi; caption: Bi; shot?: boolean } // shot : capture d’écran (remplit le cadre)
 export interface Project {
   id: string; name: string; status: Status; cat: Cat; desc: Bi; tech: string[]
@@ -21,27 +21,25 @@ export interface Project {
 }
 const GH = 'https://github.com/Awaniass26/'
 export const PROJECTS: Project[] = [
-  { id: 'samagarab', name: 'Sama Garab', status: 'done', cat: 'ml', top: true,
+  { id: 'samagarab', name: 'Sama Garab', status: 'done', cat: 'ml', top: true, privateRepo: true,
     tech: ['IA · ordonnance', 'Wolof', 'Supabase', 'Twilio', 'Assistant vocal'],
     desc: { fr: 'Prix « Audace et Courage » — Banlieue Smart Genius 2026. Suivi de traitement pensé pour ceux qui n’ont pas de smartphone : l’IA lit l’ordonnance, le patient reçoit un appel en wolof et répond d’une touche, l’aidant est prévenu. Projet d’équipe (4).', en: '“Audace et Courage” Award — Banlieue Smart Genius 2026. Treatment follow-up designed for people without a smartphone: AI reads the prescription, the patient gets a call in Wolof and answers with one key, the caregiver is notified. Team project (4).' },
     fig: { src: '/sama-garab-poster.webp', alt: { fr: 'Écran d’accueil de Sama Garab', en: 'Sama Garab welcome screen' }, caption: { fr: 'Image de la démonstration vidéo de Sama Garab.', en: 'Frame from the Sama Garab demo video.' }, shot: true },
     metrics: [{ v: '0', l: { fr: 'smartphone requis côté patient', en: 'smartphone needed by the patient' } }, { v: '1', l: { fr: 'touche : 1 = waaw, 2 = déedéet', en: 'key: 1 = waaw, 2 = déedéet' } }, { v: '🏆', l: { fr: 'Prix Audace et Courage', en: 'Audace et Courage Award' } }],
     links: [{ href: '#samagarab', label: { fr: 'Voir l’étude de cas et la démo', en: 'See the case study and demo' } }, { href: 'https://sama-garab.vercel.app', label: { fr: 'Essayer l’application', en: 'Try the app' } }] },
   { id: 'dataflow', name: 'DataFlow360', status: 'done', cat: 'fintech', top: true, repo: GH + 'Projet-Dataflow360',
-    tech: ['Python', 'Scikit-learn', 'SHAP', 'FastAPI', 'PostgreSQL', 'Kafka', 'MLflow', 'React', 'Docker'],
-    desc: { fr: 'Détection de fraude et scoring de crédit alternatif à partir de données Mobile Money au Sénégal (plateforme SenTerangaSafe). Un outil d’aide à la décision, jamais une décision automatique.', en: 'Fraud detection and alternative credit scoring from Mobile Money data in Senegal (SenTerangaSafe platform). A decision-support tool, never an automated decision.' },
+    tech: ['Python', 'XGBoost', 'Scikit-learn', 'SMOTE', 'SHAP', 'FastAPI', 'PostgreSQL', 'Kafka', 'MLflow', 'React', 'Docker'],
+    desc: { fr: 'Détection de fraude et scoring de crédit alternatif sur des transactions Mobile Money synthétiques (plateforme SenTerangaSafe). Cinq modèles comparés (régression logistique, Random Forest, XGBoost, avec SMOTE ou sous-échantillonnage) ; XGBoost retenu, expliqué par SHAP et suivi dans MLflow. Un outil d’aide à la décision, jamais une décision automatique.', en: 'Fraud detection and alternative credit scoring on synthetic Mobile Money transactions (SenTerangaSafe platform). Five models compared (logistic regression, Random Forest, XGBoost, with SMOTE or undersampling); XGBoost selected, explained with SHAP and tracked in MLflow. A decision-support tool, never an automated decision.' },
     fig: { src: '/projets/dataflow-dashboard.webp', alt: { fr: 'Tableau de bord décisionnel SenTerangaSafe : score crédit moyen, clients à risque, alertes fraude', en: 'SenTerangaSafe decision dashboard: average credit score, high-risk clients, fraud alerts' }, caption: { fr: 'Capture de l’interface React lancée en local avec Docker (données synthétiques : 500 clients, 24 000 transactions scorées).', en: 'Screenshot of the React interface running locally with Docker (synthetic data: 500 clients, 24,000 scored transactions).' }, shot: true },
-    more: [{ src: '/projets/dataflow-shap.webp', alt: { fr: 'Graphique SHAP : impact de chaque variable sur le score de fraude', en: 'SHAP chart: impact of each feature on the fraud score' }, caption: { fr: 'Explicabilité SHAP du modèle de fraude : montant, nouveau destinataire et nouvel appareil pèsent le plus.', en: 'SHAP explainability of the fraud model: amount, new recipient and new device weigh the most.' } }],
-    metrics: [{ v: '24 000', l: { fr: 'transactions scorées', en: 'scored transactions' } }, { v: '2', l: { fr: 'modèles : fraude + crédit', en: 'models: fraud + credit' } }, { v: '11', l: { fr: 'services Docker', en: 'Docker services' } }],
+    more: [{ src: '/projets/dataflow-courbes.webp', alt: { fr: 'Courbes ROC et précision-rappel des 5 modèles de fraude', en: 'ROC and precision-recall curves of the 5 fraud models' }, caption: { fr: 'Comparaison des 5 modèles sur le jeu de test (données synthétiques, 2,5 % de fraudes) : XGBoost obtient la meilleure PR-AUC (0,942), la métrique la plus parlante quand la fraude est rare.', en: 'Comparison of the 5 models on the test set (synthetic data, 2.5% fraud): XGBoost gets the best PR-AUC (0.942), the most telling metric when fraud is rare.' } }, { src: '/projets/dataflow-shap.webp', alt: { fr: 'Graphique SHAP : impact de chaque variable sur le score de fraude', en: 'SHAP chart: impact of each feature on the fraud score' }, caption: { fr: 'Explicabilité SHAP du modèle de fraude : montant, nouveau destinataire et nouvel appareil pèsent le plus.', en: 'SHAP explainability of the fraud model: amount, new recipient and new device weigh the most.' } }],
+    metrics: [{ v: '0,942', l: { fr: 'PR-AUC fraude (XGBoost)', en: 'fraud PR-AUC (XGBoost)' } }, { v: '0,995', l: { fr: 'ROC-AUC fraude', en: 'fraud ROC-AUC' } }, { v: '2,5 %', l: { fr: 'de fraudes : classe rare', en: 'fraud rate: rare class' } }],
     flow: { fr: 'Producteur → Kafka → consommateur fraude → API FastAPI\nPostgreSQL · MongoDB · Redis → tableau de bord React', en: 'Producer → Kafka → fraud consumer → FastAPI API\nPostgreSQL · MongoDB · Redis → React dashboard' } },
   { id: 'dechets', name: 'Tri des déchets par Deep Learning', status: 'done', cat: 'ml', top: true, repo: GH + 'tri-dechets',
-    tech: ['TensorFlow', 'Keras', 'MobileNetV2', 'Flask', 'OpenCV'],
-    desc: { fr: 'Classification d’images par transfer learning pour 6 catégories de déchets, avec application web et webcam en temps réel. Sous 70 % de confiance, l’application répond « incertain » au lieu de deviner.', en: 'Image classification by transfer learning for 6 waste categories, with a real-time web and webcam app. Below 70% confidence, the app answers “uncertain” instead of guessing.' },
+    tech: ['CNN · MobileNetV2', 'Transfer learning', 'TensorFlow / Keras', 'Flask', 'OpenCV'],
+    desc: { fr: 'CNN MobileNetV2 pré-entraîné sur ImageNet, ré-entraîné par transfer learning pour 6 catégories de déchets, avec application web et webcam en temps réel. Sous 70 % de confiance, l’application répond « incertain » au lieu de deviner.', en: 'MobileNetV2 CNN pre-trained on ImageNet, retrained by transfer learning for 6 waste categories, with a real-time web and webcam app. Below 70% confidence, the app answers “uncertain” instead of guessing.' },
     fig: { src: '/projets/dechets-app.webp', alt: { fr: 'Application de tri : une canette analysée, classée « métal » à 99 % de confiance', en: 'Sorting app: a can analysed, classified as “metal” with 99% confidence' }, caption: { fr: 'Application Flask lancée en local : une canette (photo libre de droits) reconnue comme « métal » → poubelle jaune.', en: 'Flask app running locally: a can (royalty-free photo) recognised as “metal” → yellow bin.' }, shot: true },
     more: [{ src: '/projets/dechets-confusion.webp', alt: { fr: 'Matrice de confusion du modèle de tri des déchets', en: 'Confusion matrix of the waste-sorting model' }, caption: { fr: 'Matrice de confusion : le verre et le plastique sont les classes les plus confondues.', en: 'Confusion matrix: glass and plastic are the most often confused classes.' } }],
-    metrics: [{ v: '≈ 84 %', l: { fr: 'de bonnes prédictions', en: 'correct predictions' } }, { v: '384', l: { fr: 'images d’évaluation', en: 'evaluation images' } }, { v: '6', l: { fr: 'catégories', en: 'categories' } }] },
-  { id: 'jaap', name: 'JàppAgri', status: 'progress', cat: 'ml', top: true, tech: ['Data', 'IA'],
-    desc: { fr: 'Aide à la décision agricole (P.A.S Challenge 2026) : identifier les cultures les plus intéressantes selon périodes et conditions.', en: 'Agricultural decision support (P.A.S Challenge 2026): identify the most promising crops by season and conditions.' } },
+    metrics: [{ v: '≈ 84 %', l: { fr: 'accuracy (jeu d’évaluation)', en: 'accuracy (evaluation set)' } }, { v: '384', l: { fr: 'images d’évaluation', en: 'evaluation images' } }, { v: '6', l: { fr: 'catégories', en: 'categories' } }] },
   { id: 'banque', name: 'Risques bancaires — Plateforme ML', status: 'done', cat: 'fintech', repo: GH + 'PLATEFORME-INTELLIGENTE-DE-GESTION-DES-RISQUES-BANCAIRES',
     tech: ['Scikit-learn', 'XGBoost', 'SHAP', 'imbalanced-learn', 'Streamlit'],
     desc: { fr: 'Cinq jeux financiers : scoring de défaut (ROC-AUC 0,78 sur Home Credit), détection de fraude, régression de pertes, segmentation client, interprétabilité SHAP et application Streamlit. Prototypes pédagogiques.', en: 'Five financial datasets: default scoring (ROC-AUC 0.78 on Home Credit), fraud detection, loss regression, customer segmentation, SHAP interpretability and a Streamlit app. Teaching prototypes.' },
@@ -71,16 +69,14 @@ export const PROJECTS: Project[] = [
     desc: { fr: 'API REST avec modèles de validation Pydantic et base PostgreSQL pour gérer étudiants et devoirs.', en: 'REST API with Pydantic validation models and a PostgreSQL database to manage students and assignments.' } },
   { id: 'senhub', name: 'Sen Hub', status: 'experimental', cat: 'ml', tech: ['NLP'],
     desc: { fr: 'Exploration du NLP pour les langues africaines : wolof, pulaar, sérère.', en: 'Exploring NLP for African languages: Wolof, Pulaar, Serer.' } },
-  { id: 'zeyfawa', name: 'Zeyfawa Design', status: 'done', cat: 'design', tech: ['Canva', 'WordPress'],
-    desc: { fr: 'Activité créative : design graphique, affiches, sites web. Sens visuel et conception digitale en complément du profil data.', en: 'Creative practice: graphic design, posters, websites. Visual sense and digital design alongside the data profile.' } },
+
 ]
-/** Compétences utilisées dans des projets livrés (core = cœur de métier mis en avant) */
-export const CORE = ['Python', 'SQL', 'Power BI', 'React / TypeScript']
+/** Compétences utilisées dans des projets livrés, en 4 piliers */
 export const SKILLS: { title: Bi; items: string[] }[] = [
-  { title: { fr: 'Data & bases de données', en: 'Data & databases' }, items: ['PostgreSQL', 'SQLite', 'Pandas', 'NumPy', 'Data Quality', 'MCD/MLD · Merise'] },
-  { title: { fr: 'Business Intelligence', en: 'Business Intelligence' }, items: ['DAX', 'Power Query', 'Excel', 'Data visualisation', 'Reporting'] },
-  { title: { fr: 'Machine Learning', en: 'Machine Learning' }, items: ['Scikit-learn', 'XGBoost', 'SHAP', 'TensorFlow / Keras', 'Transfer learning'] },
-  { title: { fr: 'Développement & infra', en: 'Development & infra' }, items: ['FastAPI', 'REST API', 'Pydantic', 'GraphQL', 'Redis', 'Kafka', 'Docker', 'Elasticsearch / Kibana', 'Git / GitHub', 'Linux'] },
+  { title: { fr: 'Data & BI', en: 'Data & BI' }, items: ['SQL', 'PostgreSQL', 'Pandas', 'NumPy', 'Power BI', 'DAX', 'Power Query', 'Excel', 'Data Quality', 'MCD/MLD · Merise'] },
+  { title: { fr: 'Machine Learning & IA', en: 'Machine Learning & AI' }, items: ['Scikit-learn', 'XGBoost', 'SHAP', 'SMOTE', 'TensorFlow / Keras', 'Transfer learning', 'MLflow'] },
+  { title: { fr: 'Développement & API', en: 'Development & API' }, items: ['Python', 'FastAPI', 'REST API', 'Pydantic', 'GraphQL', 'React / TypeScript', 'Streamlit', 'Flask'] },
+  { title: { fr: 'Outils & déploiement', en: 'Tools & deployment' }, items: ['Docker', 'Git / GitHub', 'Linux', 'Kafka', 'Redis', 'Elasticsearch / Kibana'] },
 ]
 /** Ce que j'explore (R&D) : pas encore éprouvé dans un projet livré */
 export const EXPLORING: { name: string; note: Bi }[] = [

@@ -16,15 +16,15 @@ Tout le contenu est dans `src/data.ts` (projets, compétences, parcours, liens) 
 - **CV** : remplace `public/CV_Awa_Seyni_Niass.pdf` · **Photo** : `public/photo.jpg`.
 - Le cas Sama Garab est dans `src/components/SamaGarab.tsx`.
 
-## Déployer sur GitHub puis Vercel
+## Déployer (GitHub + Vercel)
+Le code est sur https://github.com/Awaniass26/pf (branche `master`).
 ```bash
-git init && git add . && git commit -m "Portfolio initial"
-git branch -M main
-git remote add origin https://github.com/Awaniass26/portfolio.git   # dépôt créé sur github.com/new
-git push -u origin main
+npm run build                 # vérifie avant de pousser
+git add . && git commit -m "…"
+git push origin master
 ```
-Sur vercel.com : *Add New → Project → importer le dépôt* (Vite détecté, `vercel.json` fourni) → *Deploy*.
-Ensuite, remplace `REMPLACE-MOI.vercel.app` dans `public/robots.txt` et `public/sitemap.xml` par ton URL réelle, et pousse.
+Sur vercel.com : *Add New → Project → importer `Awaniass26/pf`* (Vite détecté, `vercel.json` fourni) → *Deploy*. Chaque `git push` redéploie ensuite automatiquement. `dist/` n’est pas versionné : Vercel le reconstruit.
+Ensuite, remplace `REMPLACE-MOI.vercel.app` dans `public/robots.txt` et `public/sitemap.xml` par l’URL réelle, et pousse.
 
 ## Formulaire de contact
 Envoi direct via **Web3Forms** (gratuit, sans serveur) :

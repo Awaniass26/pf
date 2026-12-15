@@ -7,23 +7,32 @@ export default function Hero() {
   const t = useT()
   const b = 'inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-all hover:-translate-y-0.5'
   return (
-    <section id="top" className="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.35fr_1fr]">
+    <section id="top" className="mx-auto grid min-h-[86vh] max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.35fr_1fr]">
       <div>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-5 text-xs uppercase tracking-[0.18em] text-em">Dakar, Sénégal · Master 2 Data &amp; IA</motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="font-display text-[clamp(3.4rem,11vw,7.5rem)] leading-[0.95]">Awa<br /><span className="italic text-em">Niass</span></motion.h1>
-        <p className="mt-6 font-display text-xl italic md:text-2xl">{t({ fr: 'Je transforme les données en enseignements, et les idées en solutions intelligentes.', en: 'I turn data into insights and ideas into intelligent solutions.' })}</p>
-        <p className="mt-4 max-w-xl text-mut">{t({ fr: 'Business Intelligence, Data Analytics et Machine Learning : du nettoyage des données aux tableaux de bord, avec un goût pour les problèmes concrets.', en: 'Business Intelligence, Data Analytics and Machine Learning: from data cleaning to dashboards, with a taste for concrete problems.' })}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
+        {/* Badge de disponibilité discret, point vert animé */}
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-card/70 px-3 py-1.5 text-xs text-mut backdrop-blur-md dark:border-white/10">
+          <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>
+          {t({ fr: 'Disponible pour opportunités Data & IA • Dakar / Remote', en: 'Open to Data & AI opportunities • Dakar / Remote' })}
+        </motion.p>
+        <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
+          Awa Niass<span className="text-em">.</span><br />
+          <span className="text-balance text-3xl font-bold sm:text-5xl">{t({ fr: 'Data Scientist & solutions IA', en: 'Data Scientist & AI solutions' })}</span>
+        </motion.h1>
+        <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400">{t({ fr: 'Je transforme les données en solutions intelligentes, adaptées aux réalités du Sénégal : détection de fraude, IA vocale, tableaux de bord. Je prototype et déploie mes modèles de bout en bout.', en: 'I turn data into intelligent solutions built for Senegal’s realities: fraud detection, voice AI, dashboards. I prototype and deploy my models end to end.' })}</p>
+        <p className="mt-3 text-sm text-mut">Master 2 Data &amp; IA · ISM Dakar</p>
+        <div className="mt-8 flex flex-wrap gap-3">
           <a href="#projects" className={`${b} bg-em text-white`}><ArrowDown size={16} />{t({ fr: 'Explorer mes projets', en: 'Explore my work' })}</a>
           <a href={LINKS.cv} download className={`${b} border border-em text-em hover:bg-em hover:text-white`}><Download size={16} />{t({ fr: 'Télécharger mon CV', en: 'Download my CV' })}</a>
-          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className={`${b} border border-line !px-3.5 hover:border-em hover:text-em`}><Github size={18} /></a>
-          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className={`${b} border border-line !px-3.5 hover:border-em hover:text-em`}><Linkedin size={18} /></a>
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className={`${b} border border-slate-300/80 !px-3.5 hover:border-em hover:text-em dark:border-white/15`}><Github size={18} /></a>
+          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className={`${b} border border-slate-300/80 !px-3.5 hover:border-em hover:text-em dark:border-white/15`}><Linkedin size={18} /></a>
         </div>
       </div>
-      <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }} className="relative mx-auto w-full max-w-sm">
-        <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-full border-2 border-em" aria-hidden />
-        <div className="absolute -inset-4 -z-10 rounded-full bg-em/10 blur-2xl" aria-hidden />
-        <img src="/photo.jpg" alt={t({ fr: 'Portrait d’Awa Niass', en: 'Portrait of Awa Niass' })} width={600} height={600} fetchPriority="high" className="relative aspect-square w-full rounded-full object-cover ring-4 ring-card" />
+      {/* Photo dans un rectangle arrondi, bordure fine et dégradé doux pour la fondre dans le décor */}
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="relative mx-auto w-full max-w-sm">
+        <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-em/25 via-sky-500/10 to-transparent blur-xl" />
+        <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-em/10 to-sky-500/5 p-2 dark:border-white/10">
+          <img src="/photo.jpg" alt={t({ fr: 'Portrait d’Awa Niass', en: 'Portrait of Awa Niass' })} width={600} height={600} fetchPriority="high" className="aspect-[4/5] w-full rounded-[1.25rem] object-cover object-[50%_30%]" />
+        </div>
       </motion.div>
     </section>
   )

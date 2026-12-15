@@ -15,7 +15,7 @@ export default function Journey() {
           </Reveal>))}
       </ol>
       <Reveal className="mt-12 max-w-2xl"><h3 className="font-display text-3xl">{t({ fr: 'Au-delà du code', en: 'Beyond code' })}</h3>
-        <p className="mt-3 text-mut">{t({ fr: 'Apprentissage continu, innovation technologique en Afrique, langues locales et IA, résolution de problèmes concrets. Hors écran : lecture, cinéma, natation et arts visuels.', en: 'Continuous learning, technology innovation in Africa, local languages and AI, solving concrete problems. Away from the screen: reading, cinema, swimming and visual arts.' })}</p></Reveal>
+        <p className="mt-3 text-mut">{t({ fr: 'Apprentissage continu, innovation technologique en Afrique, langues locales et IA, résolution de problèmes concrets. Côté création, je conçois aussi des visuels et des sites (Zeyfawa Design) : un atout pour rendre mes outils data lisibles. Hors écran : lecture, cinéma, natation et arts visuels.', en: 'Continuous learning, technology innovation in Africa, local languages and AI, solving concrete problems. On the creative side, I also design visuals and websites (Zeyfawa Design): an asset for making my data tools easy to read. Away from the screen: reading, cinema, swimming and visual arts.' })}</p></Reveal>
     </Section>
   )
 }

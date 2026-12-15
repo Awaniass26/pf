@@ -12,6 +12,30 @@ const TEAM = [
   { name: 'Awa Seyni Niass', role: { fr: 'Terrain, familles et pharmacies', en: 'Field work, families and pharmacies' }, me: true },
 ]
 
+/** Schéma d'architecture : du scan de l'ordonnance à l'alerte de l'aidant */
+function Flow() {
+  const t = useT()
+  const nodes = [
+    { k: 'in', l: { fr: 'Ordonnance scannée', en: 'Scanned prescription' }, s: { fr: 'espace aidant', en: 'caregiver space' } },
+    { k: 'ai', l: { fr: 'IA', en: 'AI' }, s: { fr: 'médicaments, heures', en: 'meds, times' } },
+    { k: 'db', l: { fr: 'Supabase', en: 'Supabase' }, s: { fr: 'planning, suivi', en: 'schedule, tracking' } },
+    { k: 'call', l: { fr: 'Twilio', en: 'Twilio' }, s: { fr: 'appel en wolof · SMS', en: 'Wolof call · SMS' } },
+    { k: 'key', l: { fr: 'Touche 1 / 2', en: 'Key 1 / 2' }, s: { fr: 'téléphone simple', en: 'basic phone' } },
+    { k: 'out', l: { fr: 'Alerte aidant', en: 'Caregiver alert' }, s: { fr: 'prise, oubli, stock', en: 'dose, missed, stock' } },
+  ]
+  return (
+    <ol aria-label={t({ fr: 'Schéma d’architecture', en: 'Architecture diagram' })} className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-3">
+      {nodes.map((n, i) => (
+        <li key={n.k} className="relative rounded-lg border border-em/30 bg-em/5 px-2.5 py-1.5">
+          <p className="font-mono text-[11px] font-bold text-ink">{i + 1}. {t(n.l)}</p>
+          <p className="text-[10px] leading-tight">{t(n.s)}</p>
+          {/* flèche vers l'étape suivante, masquée en fin de rangée (2 colonnes, puis 3 dès sm) */}
+          {i < nodes.length - 1 && <span aria-hidden className={`absolute -right-4 top-1/2 -translate-y-1/2 text-xs text-em ${i % 2 === 1 ? 'hidden' : 'inline'} ${i % 3 === 2 ? 'sm:hidden' : 'sm:inline'}`}>→</span>}
+        </li>))}
+    </ol>
+  )
+}
+
 export default function SamaGarab() {
   const t = useT()
   const steps = [
@@ -27,7 +51,7 @@ export default function SamaGarab() {
       <p className="mt-2"><b className="font-mono text-base text-em">{t({ fr: '28,2 %', en: '28.2%' })}</b> {t({ fr: 'des adultes sont hypertendus au Sénégal (enquête STEPS 2024, ministère de la Santé).', en: 'of adults in Senegal have hypertension (STEPS 2024 survey, Ministry of Health).' })}</p></> },
     { Icon: Network, h: { fr: 'Architecture technique', en: 'Technical architecture' }, body: <>
       {chips([t({ fr: 'IA · lecture d’ordonnance', en: 'AI · prescription reading' }), t({ fr: 'Assistant vocal wolof / français', en: 'Wolof / French voice assistant' }), 'Supabase', 'Twilio', t({ fr: 'Appel GSM · SMS · notification', en: 'GSM call · SMS · notification' }), t({ fr: 'Espaces aidant & patient', en: 'Caregiver & patient spaces' })])}
-      <p className="mt-2 font-mono text-[11px] leading-5">{t({ fr: 'ordonnance scannée → IA (médicaments, heures) → planning Supabase → appel Twilio en wolof → touche 1/2 → alerte aidant', en: 'scanned prescription → AI (meds, times) → Supabase schedule → Twilio call in Wolof → key 1/2 → caregiver alert' })}</p></> },
+      <Flow /></> },
     { Icon: Sparkles, h: { fr: 'Impact & fonctionnalités clés', en: 'Impact & key features' }, body: <ul className="space-y-1">{[
       { fr: 'Sans smartphone, sans appli, sans savoir lire', en: 'No smartphone, no app, no reading needed' },
       { fr: 'Rendez-vous rappelés la veille, en wolof', en: 'Appointments recalled the day before, in Wolof' },
