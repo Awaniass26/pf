@@ -13,8 +13,8 @@ Portfolio bilingue (FR / EN), en mode clair et sombre, qui présente mes projets
 | Projet | En bref | Preuves |
 |---|---|---|
 | **Sama Garab** 🏆 | Suivi de traitement pour les patients sans smartphone : l’IA lit l’ordonnance, rappel vocal en wolof, réponse par touche 1 / 2, aidant prévenu. **Prix « Audace et Courage » — Banlieue Smart Genius 2026** (projet d’équipe). | Vidéo de démo, [application en ligne](https://sama-garab.vercel.app) |
-| **DataFlow360** | Détection de fraude et scoring de crédit sur des transactions Mobile Money synthétiques. 5 modèles comparés, XGBoost retenu : **PR-AUC 0,942**, ROC-AUC 0,995 (fraude ≈ 2,5 %). Kafka, FastAPI, MLflow, SHAP, Docker. | [Code](https://github.com/Awaniass26/Projet-Dataflow360), captures, courbes ROC / PR |
-| **Tri des déchets** | CNN MobileNetV2 (transfer learning) sur 6 catégories, application Flask avec webcam : **≈ 84 % d’accuracy** sur 384 images d’évaluation. | [Code](https://github.com/Awaniass26/tri-dechets), capture, matrice de confusion |
+| **DataFlow360** | Détection de fraude et scoring de crédit sur des transactions Mobile Money synthétiques. 5 modèles comparés, XGBoost retenu : **PR-AUC 0,942**, ROC-AUC 0,995 (fraude ≈ 2,5 %). Kafka, FastAPI, MLflow, SHAP, Docker. Projet d’équipe (4). | [Code](https://github.com/Awaniass26/Projet-Dataflow360), captures, courbes ROC / PR |
+| **Tri des déchets** | CNN MobileNetV2 (transfer learning) sur 6 catégories, application Flask avec webcam : **84,1 % d’exactitude** sur 384 images de test. | [Code](https://github.com/Awaniass26/tri-dechets), capture, matrice de confusion |
 
 Le site présente aussi des projets en FinTech (Xaalis Gateway, Go Pay, risques bancaires), BI (PinkData — Octobre Rose, qualité des données) et API.
 
