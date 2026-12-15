@@ -22,11 +22,11 @@ export interface Project {
 const GH = 'https://github.com/Awaniass26/'
 export const PROJECTS: Project[] = [
   { id: 'samagarab', name: 'Sama Garab', status: 'done', cat: 'ml', top: true,
-    tech: ['IA vocale', 'Wolof', 'Supabase', 'Twilio', 'Chatbot'],
-    desc: { fr: 'Suivi de traitement qui relie le patient à son aidant : rappel par appel vocal en wolof sur un simple téléphone, réponse par touche 1 ou 2, suivi côté aidant.', en: 'Treatment tracking linking the patient to their caregiver: a voice-call reminder in Wolof on a basic phone, answered with key 1 or 2, followed up by the caregiver.' },
+    tech: ['IA · ordonnance', 'Wolof', 'Supabase', 'Twilio', 'Assistant vocal'],
+    desc: { fr: 'Prix « Audace et Courage » — Banlieue Smart Genius 2026. Suivi de traitement pensé pour ceux qui n’ont pas de smartphone : l’IA lit l’ordonnance, le patient reçoit un appel en wolof et répond d’une touche, l’aidant est prévenu. Projet d’équipe (4).', en: '“Audace et Courage” Award — Banlieue Smart Genius 2026. Treatment follow-up designed for people without a smartphone: AI reads the prescription, the patient gets a call in Wolof and answers with one key, the caregiver is notified. Team project (4).' },
     fig: { src: '/sama-garab-poster.webp', alt: { fr: 'Écran d’accueil de Sama Garab', en: 'Sama Garab welcome screen' }, caption: { fr: 'Image de la démonstration vidéo de Sama Garab.', en: 'Frame from the Sama Garab demo video.' }, shot: true },
-    metrics: [{ v: '0', l: { fr: 'smartphone requis côté patient', en: 'smartphone needed by the patient' } }, { v: 'Wolof', l: { fr: 'rappels vocaux', en: 'voice reminders' } }, { v: '53 s', l: { fr: 'de démo vidéo', en: 'video demo' } }],
-    links: [{ href: '#samagarab', label: { fr: 'Voir l’étude de cas et la démo', en: 'See the case study and demo' } }, { href: 'https://sama-garab.vercel.app', label: { fr: 'Ouvrir l’application', en: 'Open the app' } }] },
+    metrics: [{ v: '0', l: { fr: 'smartphone requis côté patient', en: 'smartphone needed by the patient' } }, { v: '1', l: { fr: 'touche : 1 = waaw, 2 = déedéet', en: 'key: 1 = waaw, 2 = déedéet' } }, { v: '🏆', l: { fr: 'Prix Audace et Courage', en: 'Audace et Courage Award' } }],
+    links: [{ href: '#samagarab', label: { fr: 'Voir l’étude de cas et la démo', en: 'See the case study and demo' } }, { href: 'https://sama-garab.vercel.app', label: { fr: 'Essayer l’application', en: 'Try the app' } }] },
   { id: 'dataflow', name: 'DataFlow360', status: 'done', cat: 'fintech', top: true, repo: GH + 'Projet-Dataflow360',
     tech: ['Python', 'Scikit-learn', 'SHAP', 'FastAPI', 'PostgreSQL', 'Kafka', 'MLflow', 'React', 'Docker'],
     desc: { fr: 'Détection de fraude et scoring de crédit alternatif à partir de données Mobile Money au Sénégal (plateforme SenTerangaSafe). Un outil d’aide à la décision, jamais une décision automatique.', en: 'Fraud detection and alternative credit scoring from Mobile Money data in Senegal (SenTerangaSafe platform). A decision-support tool, never an automated decision.' },
@@ -91,6 +91,7 @@ export const EXPLORING: { name: string; note: Bi }[] = [
   { name: 'Apache Airflow', note: { fr: 'Orchestration de pipelines', en: 'Pipeline orchestration' } },
 ]
 export const JOURNEY: { when: Bi; where: string; what: Bi; now?: boolean }[] = [
+  { when: { fr: 'Déc. 2026', en: 'Dec. 2026' }, where: 'Banlieue Smart Genius', what: { fr: 'Prix « Audace et Courage » avec Sama Garab (équipe de 4, catégorie Build & Ship)', en: '“Audace et Courage” Award with Sama Garab (team of 4, Build & Ship category)' } },
   { when: { fr: 'Depuis nov. 2025', en: 'Since Nov. 2025' }, where: 'ISM Dakar', what: { fr: 'Master 2 Data & Intelligence Artificielle · diplôme prévu en juillet 2027', en: 'Master’s (M2) in Data & Artificial Intelligence · expected July 2027' }, now: true },
   { when: { fr: 'Depuis fév. 2026', en: 'Since Feb. 2026' }, where: 'Sonatel Academy', what: { fr: 'Certification Développement Data (en cours)', en: 'Data Development certification (ongoing)' }, now: true },
   { when: { fr: 'En cours', en: 'Ongoing' }, where: 'Coursera', what: { fr: 'Certificat Google Data Analytics (en cours)', en: 'Google Data Analytics Certificate (ongoing)' }, now: true },
