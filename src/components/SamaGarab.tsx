@@ -121,7 +121,7 @@ export default function SamaGarab() {
         <motion.div aria-hidden className="absolute left-[12%] right-[12%] top-9 hidden h-px origin-left bg-em md:block" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }} />
         {steps.map(({ Icon, h, p }, i) => (
           <motion.li key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className={`${GLASS} relative rounded-2xl p-5`}>
-            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-em text-white"><Icon size={18} /></span>
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-em text-white dark:text-[#10140D]"><Icon size={18} /></span>
             <p className="text-xs text-mut">0{i + 1}</p><h4 className="font-display text-lg font-bold">{t(h)}</h4><p className="mt-1 text-sm text-mut">{t(p)}</p>
           </motion.li>))}
       </ol>

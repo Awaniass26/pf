@@ -21,8 +21,8 @@ export default function Hero() {
         <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-400">{t({ fr: 'Je transforme les données en solutions intelligentes, adaptées aux réalités du Sénégal : détection de fraude, IA vocale, tableaux de bord. Je prototype et déploie mes modèles de bout en bout.', en: 'I turn data into intelligent solutions built for Senegal’s realities: fraud detection, voice AI, dashboards. I prototype and deploy my models end to end.' })}</p>
         <p className="mt-3 text-sm text-mut">Master 2 Data &amp; IA · ISM Dakar</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#projects" className={`${b} bg-em text-white`}><ArrowDown size={16} />{t({ fr: 'Explorer mes projets', en: 'Explore my work' })}</a>
-          <a href={LINKS.cv} download className={`${b} border border-rose text-rose hover:bg-rose hover:text-white dark:hover:text-[#090D16]`}><Download size={16} />{t({ fr: 'Télécharger mon CV', en: 'Download my CV' })}</a>
+          <a href="#projects" className={`${b} bg-em text-white dark:text-[#10140D]`}><ArrowDown size={16} />{t({ fr: 'Explorer mes projets', en: 'Explore my work' })}</a>
+          <a href={LINKS.cv} download className={`${b} border border-rose text-rose hover:bg-rose hover:text-white dark:hover:text-[#10140D]`}><Download size={16} />{t({ fr: 'Télécharger mon CV', en: 'Download my CV' })}</a>
           <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className={`${b} border border-slate-300/80 !px-3.5 hover:border-em hover:text-em dark:border-white/15`}><Github size={18} /></a>
           <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className={`${b} border border-slate-300/80 !px-3.5 hover:border-em hover:text-em dark:border-white/15`}><Linkedin size={18} /></a>
         </div>

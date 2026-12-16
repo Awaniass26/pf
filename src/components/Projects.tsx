@@ -17,8 +17,8 @@ function Shot({ fig, onOpen }: { fig: Figure; onOpen: () => void }) {
   const t = useT()
   return (
     <button type="button" onClick={onOpen} aria-label={t({ fr: 'Agrandir : ', en: 'Enlarge: ' }) + t(fig.alt)} className="group mb-4 block w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white text-left dark:border-white/10">
-      <span aria-hidden className="flex items-center gap-1.5 border-b border-slate-200/80 bg-rose-soft px-3 py-2 dark:border-white/10">
-        {['bg-rose/70', 'bg-amber-400/80', 'bg-em/70'].map((c) => <span key={c} className={`h-2 w-2 rounded-full ${c}`} />)}
+      <span aria-hidden className="flex items-center gap-1.5 border-b border-line bg-rose-soft px-3 py-2 dark:border-white/10">
+        {['bg-rose-fill/80', 'bg-[#F3A2C4]', 'bg-em-soft'].map((c) => <span key={c} className={`h-2 w-2 rounded-full ${c}`} />)}
       </span>
       <span className="relative block aspect-video overflow-hidden">
         <img src={fig.src} alt={t(fig.alt)} loading="lazy" decoding="async" className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -28,12 +28,12 @@ function Shot({ fig, onOpen }: { fig: Figure; onOpen: () => void }) {
   )
 }
 
-/** Bouton rond à icône (GitHub, démo, visuels) */
-function IconBtn({ href, onClick, label, children }: { href?: string; onClick?: () => void; label: string; children: ReactNode }) {
-  const cls = 'grid h-9 w-9 place-items-center rounded-full border border-slate-200/80 text-ink transition-colors hover:border-rose hover:bg-rose-soft hover:text-rose dark:border-white/10'
+/** Petit bouton libellé : icône + mot court (Code, Démo, Captures) */
+function Btn({ href, onClick, children }: { href?: string; onClick?: () => void; children: ReactNode }) {
+  const cls = 'inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-rose hover:bg-rose-soft hover:text-rose'
   return href
-    ? <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={cls}>{children}</a>
-    : <button type="button" onClick={onClick} aria-label={label} title={label} className={cls}>{children}</button>
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{children}</a>
+    : <button type="button" onClick={onClick} className={cls}>{children}</button>
 }
 
 function Card({ p, onOpen }: { p: Project; onOpen: Open }) {
@@ -56,9 +56,9 @@ function Card({ p, onOpen }: { p: Project; onOpen: Open }) {
         {plain.map((x) => <li key={x} className="rounded-lg border border-slate-200/80 px-2 py-1 text-[11px] text-mut dark:border-white/10">{x}</li>)}
       </ul>
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-4 dark:border-white/10">
-        {p.repo && <IconBtn href={p.repo} label={t({ fr: 'Code sur GitHub', en: 'Code on GitHub' })}><Github size={16} /></IconBtn>}
-        {p.demo && <IconBtn href={p.demo} label={t({ fr: 'Application en ligne', en: 'Live app' })}><ExternalLink size={16} /></IconBtn>}
-        {figs.length > 0 && <IconBtn onClick={() => onOpen(figs, 0)} label={t({ fr: `Voir les visuels (${figs.length})`, en: `View visuals (${figs.length})` })}><Images size={16} /></IconBtn>}
+        {p.repo && <Btn href={p.repo}><Github size={14} />{t({ fr: 'Code', en: 'Code' })}</Btn>}
+        {p.demo && <Btn href={p.demo}><ExternalLink size={14} />{t({ fr: 'Démo', en: 'Live demo' })}</Btn>}
+        {figs.length > 0 && <Btn onClick={() => onOpen(figs, 0)}><Images size={14} />{figs.length > 1 ? t({ fr: `Captures (${figs.length})`, en: `Screenshots (${figs.length})` }) : t({ fr: 'Capture', en: 'Screenshot' })}</Btn>}
         {p.caseStudy && <a href={p.caseStudy} className="ml-1 inline-flex items-center gap-1 text-sm font-semibold text-em hover:underline">{t({ fr: 'Étude de cas', en: 'Case study' })}<ArrowUpRight size={14} /></a>}
         <span className="ml-auto" />
         {p.privateRepo && <span className="inline-flex items-center gap-1 text-xs text-mut"><Lock size={12} />{t({ fr: 'Code privé', en: 'Private code' })}</span>}
@@ -111,16 +111,16 @@ export default function Projects() {
       <AnimatePresence>
         {box && fig && (
           <motion.div role="dialog" aria-modal="true" aria-label={t(fig.alt)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setBox(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#090D16]/85 p-4 backdrop-blur-sm">
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#10140D]/85 p-4 backdrop-blur-sm">
             <motion.figure initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="relative max-h-full max-w-5xl overflow-auto rounded-2xl bg-white p-4">
-              <button autoFocus onClick={() => setBox(null)} aria-label={t({ fr: 'Fermer', en: 'Close' })} className="absolute right-3 top-3 z-10 rounded-full bg-[#101B2D] p-2 text-white"><X size={16} /></button>
+              <button autoFocus onClick={() => setBox(null)} aria-label={t({ fr: 'Fermer', en: 'Close' })} className="absolute right-3 top-3 z-10 rounded-full bg-[#1F2A1A] p-2 text-white"><X size={16} /></button>
               <img src={fig.src} alt={t(fig.alt)} className="max-h-[74vh] w-auto" />
-              <figcaption className="mt-3 flex items-center gap-3 text-sm text-[#5B6678]">
+              <figcaption className="mt-3 flex items-center gap-3 text-sm text-[#5E6457]">
                 {box.figs.length > 1 && <span className="flex shrink-0 gap-1">
-                  <button onClick={() => step(-1)} aria-label={t({ fr: 'Visuel précédent', en: 'Previous visual' })} className="rounded-full border border-[#F1DCE5] p-1.5 hover:bg-[#FCE7F3]"><ChevronLeft size={16} /></button>
-                  <button onClick={() => step(1)} aria-label={t({ fr: 'Visuel suivant', en: 'Next visual' })} className="rounded-full border border-[#F1DCE5] p-1.5 hover:bg-[#FCE7F3]"><ChevronRight size={16} /></button>
+                  <button onClick={() => step(-1)} aria-label={t({ fr: 'Visuel précédent', en: 'Previous visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FBE1EC]"><ChevronLeft size={16} /></button>
+                  <button onClick={() => step(1)} aria-label={t({ fr: 'Visuel suivant', en: 'Next visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FBE1EC]"><ChevronRight size={16} /></button>
                 </span>}
-                <span>{box.figs.length > 1 && <b className="mr-2 text-[#DB2777]">{box.i + 1}/{box.figs.length}</b>}{t(fig.caption)}</span>
+                <span>{box.figs.length > 1 && <b className="mr-2 text-[#B8326B]">{box.i + 1}/{box.figs.length}</b>}{t(fig.caption)}</span>
               </figcaption>
             </motion.figure>
           </motion.div>)}
