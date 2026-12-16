@@ -1,11 +1,15 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-:root{--bg:#F8FAFC;--ink:#101B2D;--mut:#5B6678;--em:#0B9A6B;--card:#fff;--line:#dde3ec}
-:root[data-theme=dark]{--bg:#090D16;--ink:#F1F5F9;--mut:#94A3B8;--em:#10B981;--card:#111827;--line:#1F2937}
-@theme inline{--color-bg:var(--bg);--color-ink:var(--ink);--color-mut:var(--mut);--color-em:var(--em);--color-card:var(--card);--color-line:var(--line);--font-display:"Plus Jakarta Sans",Manrope,system-ui,sans-serif;--font-sans:Manrope,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+/* Palette : rose léger (signature) · émeraude (actions) · bleu nuit (texte, fonds sombres) */
+:root{--bg:#FFFBFC;--ink:#101B2D;--mut:#5B6678;--em:#0B9A6B;--rose:#DB2777;--rose-soft:#FCE7F3;--card:#fff;--line:#F1DCE5}
+:root[data-theme=dark]{--bg:#090D16;--ink:#F1F5F9;--mut:#94A3B8;--em:#10B981;--rose:#F9A8D4;--rose-soft:rgba(249,168,212,.12);--card:#111827;--line:#1F2937}
+/* Police unique : Plus Jakarta Sans pour tout le site */
+@theme inline{--color-bg:var(--bg);--color-ink:var(--ink);--color-mut:var(--mut);--color-em:var(--em);--color-rose:var(--rose);--color-rose-soft:var(--rose-soft);--color-card:var(--card);--color-line:var(--line);--font-display:"Plus Jakarta Sans",system-ui,sans-serif;--font-sans:"Plus Jakarta Sans",system-ui,sans-serif;--font-mono:"Plus Jakarta Sans",system-ui,sans-serif}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-/* Halos très discrets : donnent de la matière au flou des cartes « verre » */
-body{background:radial-gradient(60rem 40rem at 0% 10%,color-mix(in oklab,var(--em) 7%,transparent),transparent 70%),radial-gradient(50rem 36rem at 100% 55%,color-mix(in oklab,#3B82F6 6%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+/* Halos très discrets : rose en haut, émeraude plus bas */
+body{background:radial-gradient(60rem 40rem at 0% 0%,color-mix(in oklab,#F9A8D4 22%,transparent),transparent 70%),radial-gradient(50rem 36rem at 100% 60%,color-mix(in oklab,var(--em) 7%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+:root[data-theme=dark] body{background:radial-gradient(60rem 40rem at 0% 0%,rgba(249,168,212,.07),transparent 70%),radial-gradient(50rem 36rem at 100% 60%,rgba(16,185,129,.05),transparent 70%),var(--bg);background-attachment:fixed}
 .font-display{letter-spacing:-0.025em}
-:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+::selection{background:#FBCFE8;color:#101B2D}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

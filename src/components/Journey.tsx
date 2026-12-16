@@ -9,7 +9,7 @@ export default function Journey() {
       <ol className="max-w-2xl border-l-2 border-line pl-8">
         {JOURNEY.map((j) => (
           <Reveal key={j.where + j.what.en} className="relative mb-9">
-            <span aria-hidden className={`absolute -left-[41px] top-1.5 h-3.5 w-3.5 rounded-full ${j.now ? 'bg-em ring-4 ring-em/20' : 'border-2 border-em bg-bg'}`} />
+            <span aria-hidden className={`absolute -left-[41px] top-1.5 h-3.5 w-3.5 rounded-full ${j.now ? 'bg-em ring-4 ring-em/20' : 'border-2 border-rose bg-bg'}`} />
             <p className="text-sm font-bold text-em">{j.where} · <span className="font-normal text-mut">{t(j.when)}</span></p>
             <p className="mt-1 font-display text-xl">{t(j.what)}</p>
           </Reveal>))}

@@ -22,15 +22,15 @@ export default function Hero() {
         <p className="mt-3 text-sm text-mut">Master 2 Data &amp; IA · ISM Dakar</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#projects" className={`${b} bg-em text-white`}><ArrowDown size={16} />{t({ fr: 'Explorer mes projets', en: 'Explore my work' })}</a>
-          <a href={LINKS.cv} download className={`${b} border border-em text-em hover:bg-em hover:text-white`}><Download size={16} />{t({ fr: 'Télécharger mon CV', en: 'Download my CV' })}</a>
+          <a href={LINKS.cv} download className={`${b} border border-rose text-rose hover:bg-rose hover:text-white dark:hover:text-[#090D16]`}><Download size={16} />{t({ fr: 'Télécharger mon CV', en: 'Download my CV' })}</a>
           <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className={`${b} border border-slate-300/80 !px-3.5 hover:border-em hover:text-em dark:border-white/15`}><Github size={18} /></a>
           <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className={`${b} border border-slate-300/80 !px-3.5 hover:border-em hover:text-em dark:border-white/15`}><Linkedin size={18} /></a>
         </div>
       </div>
       {/* Photo dans un rectangle arrondi, bordure fine et dégradé doux pour la fondre dans le décor */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="relative mx-auto w-full max-w-sm">
-        <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-em/25 via-sky-500/10 to-transparent blur-xl" />
-        <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-em/10 to-sky-500/5 p-2 dark:border-white/10">
+        <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-rose/30 via-em/15 to-transparent blur-xl" />
+        <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-rose-soft to-em/5 p-2 dark:border-white/10">
           <img src="/photo.jpg" alt={t({ fr: 'Portrait d’Awa Niass', en: 'Portrait of Awa Niass' })} width={600} height={600} fetchPriority="high" className="aspect-[4/5] w-full rounded-[1.25rem] object-cover object-[50%_30%]" />
         </div>
       </motion.div>

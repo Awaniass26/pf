@@ -27,7 +27,7 @@ function Flow() {
     <ol aria-label={t({ fr: 'Schéma d’architecture', en: 'Architecture diagram' })} className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-3">
       {nodes.map((n, i) => (
         <li key={n.k} className="relative rounded-lg border border-em/30 bg-em/5 px-2.5 py-1.5">
-          <p className="font-mono text-[11px] font-bold text-ink">{i + 1}. {t(n.l)}</p>
+          <p className="text-[11px] font-bold text-ink">{i + 1}. {t(n.l)}</p>
           <p className="text-[10px] leading-tight">{t(n.s)}</p>
           {/* flèche vers l'étape suivante, masquée en fin de rangée (2 colonnes, puis 3 dès sm) */}
           {i < nodes.length - 1 && <span aria-hidden className={`absolute -right-4 top-1/2 -translate-y-1/2 text-xs text-em ${i % 2 === 1 ? 'hidden' : 'inline'} ${i % 3 === 2 ? 'sm:hidden' : 'sm:inline'}`}>→</span>}
@@ -44,11 +44,11 @@ export default function SamaGarab() {
     { Icon: Keyboard, h: { fr: 'Il appuie sur 1 ou 2', en: 'They press 1 or 2' }, p: { fr: '1 = waaw, j’ai pris · 2 = déedéet.', en: '1 = waaw, I took it · 2 = déedéet (no).' } },
     { Icon: BellRing, h: { fr: 'L’aidant le voit aussitôt', en: 'Caregiver sees it at once' }, p: { fr: 'Alertes : prise, oubli, rendez-vous, stock.', en: 'Alerts: dose, missed dose, appointment, stock.' } },
   ]
-  const chips = (xs: string[]) => <div className="flex flex-wrap gap-1.5">{xs.map((x) => <span key={x} className="rounded-md border border-slate-200/80 bg-card px-2 py-0.5 font-mono text-[11px] text-ink/80 dark:border-white/10">{x}</span>)}</div>
+  const chips = (xs: string[]) => <div className="flex flex-wrap gap-1.5">{xs.map((x) => <span key={x} className="rounded-md border border-slate-200/80 bg-card px-2 py-0.5 text-[11px] text-ink/80 dark:border-white/10">{x}</span>)}</div>
   const blocks = [
     { Icon: Target, h: { fr: 'Problème résolu', en: 'Problem solved' }, body: <>
       <p><i>{t({ fr: '« Tu as pris tes médicaments ? »', en: '“Did you take your medication?”' })}</i> {t({ fr: 'Au bout du fil, le proche ne sait jamais vraiment : oublis, distance, enfant malade gardé par la grand-mère, boîte qui se termine sans que personne ne le voie.', en: 'On the other end of the line, the relative never really knows: forgotten doses, distance, a sick child looked after by a grandmother, a box running out unnoticed.' })}</p>
-      <p className="mt-2"><b className="font-mono text-base text-em">{t({ fr: '28,2 %', en: '28.2%' })}</b> {t({ fr: 'des adultes sont hypertendus au Sénégal (enquête STEPS 2024, ministère de la Santé).', en: 'of adults in Senegal have hypertension (STEPS 2024 survey, Ministry of Health).' })}</p></> },
+      <p className="mt-2"><b className="text-base text-em">{t({ fr: '28,2 %', en: '28.2%' })}</b> {t({ fr: 'des adultes sont hypertendus au Sénégal (enquête STEPS 2024, ministère de la Santé).', en: 'of adults in Senegal have hypertension (STEPS 2024 survey, Ministry of Health).' })}</p></> },
     { Icon: Network, h: { fr: 'Architecture technique', en: 'Technical architecture' }, body: <>
       {chips([t({ fr: 'IA · lecture d’ordonnance', en: 'AI · prescription reading' }), t({ fr: 'Assistant vocal wolof / français', en: 'Wolof / French voice assistant' }), 'Supabase', 'Twilio', t({ fr: 'Appel GSM · SMS · notification', en: 'GSM call · SMS · notification' }), t({ fr: 'Espaces aidant & patient', en: 'Caregiver & patient spaces' })])}
       <Flow /></> },
@@ -122,7 +122,7 @@ export default function SamaGarab() {
         {steps.map(({ Icon, h, p }, i) => (
           <motion.li key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className={`${GLASS} relative rounded-2xl p-5`}>
             <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-em text-white"><Icon size={18} /></span>
-            <p className="font-mono text-xs text-mut">0{i + 1}</p><h4 className="font-display text-lg font-bold">{t(h)}</h4><p className="mt-1 text-sm text-mut">{t(p)}</p>
+            <p className="text-xs text-mut">0{i + 1}</p><h4 className="font-display text-lg font-bold">{t(h)}</h4><p className="mt-1 text-sm text-mut">{t(p)}</p>
           </motion.li>))}
       </ol>
 
@@ -150,13 +150,13 @@ export default function SamaGarab() {
           <span className="text-xs uppercase tracking-wider text-em">{t({ fr: 'Modèle économique visé', en: 'Target business model' })}</span>
           <h4 className="mt-2 font-display text-2xl font-bold">{t({ fr: 'Freemium : l’aidant paie, le patient ne paie rien', en: 'Freemium: the caregiver pays, the patient pays nothing' })}</h4>
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
-            {plans.map((x) => <div key={x.h.en} className="rounded-xl border border-slate-200/80 bg-bg/60 p-3 dark:border-white/10"><p className="font-display font-bold">{t(x.h)}</p><p className="mt-1 font-mono text-xs text-em">{t(x.price)}</p><p className="mt-1 text-xs text-mut">{t(x.p)}</p></div>)}
+            {plans.map((x) => <div key={x.h.en} className="rounded-xl border border-slate-200/80 bg-bg/60 p-3 dark:border-white/10"><p className="font-display font-bold">{t(x.h)}</p><p className="mt-1 text-xs text-em">{t(x.price)}</p><p className="mt-1 text-xs text-mut">{t(x.p)}</p></div>)}
           </div>
         </Reveal>
         <Reveal delay={0.1} className="rounded-2xl border border-dashed border-em/70 bg-card/40 p-6 backdrop-blur-md">
           <span className="text-xs uppercase tracking-wider text-em">{t({ fr: 'Perspectives : pilote prévu, pas encore réalisé', en: 'Outlook: planned pilot, not yet carried out' })}</span>
           <h4 className="mt-2 font-display text-2xl font-bold">{t({ fr: 'Pilote de 30 familles', en: '30-family pilot' })}</h4>
-          <ol className="mt-4 space-y-2 text-sm">{pilot.map((x) => <li key={x.when.fr} className="flex gap-3"><span className="w-24 shrink-0 font-mono text-xs leading-5 text-em">{t(x.when)}</span><span className="text-mut">{t(x.what)}</span></li>)}</ol>
+          <ol className="mt-4 space-y-2 text-sm">{pilot.map((x) => <li key={x.when.fr} className="flex gap-3"><span className="w-24 shrink-0 text-xs leading-5 text-em">{t(x.when)}</span><span className="text-mut">{t(x.what)}</span></li>)}</ol>
         </Reveal>
       </div>
 
@@ -164,7 +164,7 @@ export default function SamaGarab() {
         <h4 className="flex items-center gap-2 font-display text-2xl font-bold"><Users size={20} className="text-em" />{t({ fr: 'Un projet d’équipe', en: 'A team project' })}</h4>
         <p className="mt-1 text-sm text-mut">{t({ fr: 'Quatre femmes formées à l’Orange Digital Center (Sonatel), basées à Thiaroye.', en: 'Four women trained at the Orange Digital Center (Sonatel), based in Thiaroye.' })}</p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {TEAM.map((m) => <li key={m.name} className={`rounded-xl border p-3 ${m.me ? 'border-em/50 bg-em/10' : 'border-slate-200/80 bg-bg/60 dark:border-white/10'}`}><p className="font-display font-bold">{m.name}{m.me && <span className="ml-2 font-mono text-[10px] uppercase text-em">{t({ fr: 'moi', en: 'me' })}</span>}</p><p className="text-xs text-mut">{t(m.role)}</p></li>)}
+          {TEAM.map((m) => <li key={m.name} className={`rounded-xl border p-3 ${m.me ? 'border-em/50 bg-em/10' : 'border-slate-200/80 bg-bg/60 dark:border-white/10'}`}><p className="font-display font-bold">{m.name}{m.me && <span className="ml-2 text-[10px] uppercase text-em">{t({ fr: 'moi', en: 'me' })}</span>}</p><p className="text-xs text-mut">{t(m.role)}</p></li>)}
         </ul>
       </Reveal>
     </section>

@@ -23,7 +23,7 @@ function Farm() {
       {[0, 1, 2].map((i) => <motion.circle key={i} cx={305} cy={60} r="4" fill="#7DD3FC" animate={{ cy: [60, 270], opacity: [0, 1, 0] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8 }} />)}
       <rect x="302" y="40" width="6" height="240" rx="3" fill="#38BDF8" fillOpacity=".4" />
       {tiers.map((y, i) => <motion.circle key={y} cx="320" cy={y - 10} r="5" fill="#FDE047" animate={{ scale: [1, 1.8, 1], opacity: [1, 0.4, 1] }} style={{ transformBox: 'fill-box', transformOrigin: 'center' }} transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }} />)}
-      <g fontSize="11" fill="#D1FAE5" fontFamily="JetBrains Mono,monospace"><text x="335" y="64">Capteurs</text><text x="335" y="124">Irrigation</text><text x="335" y="184">LED</text><text x="335" y="244">Suivi</text></g>
+      <g fontSize="11" fill="#D1FAE5" fontFamily="Plus Jakarta Sans,sans-serif"><text x="335" y="64">Capteurs</text><text x="335" y="124">Irrigation</text><text x="335" y="184">LED</text><text x="335" y="244">Suivi</text></g>
     </svg>
   )
 }
