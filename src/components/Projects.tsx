@@ -81,7 +81,7 @@ export default function Projects() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
   }, [box])
   const chip = 'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition-colors'
-  const on = 'border-rose bg-rose-soft text-rose font-semibold', off = 'border-slate-300/80 hover:border-rose dark:border-white/15'
+  const on = 'border-rose-fill bg-rose-fill text-white font-semibold shadow-sm shadow-rose-fill/30', off = 'border-slate-300/80 hover:border-rose dark:border-white/15'
   const label = 'mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-mut'
   const fig = box?.figs[box.i]
   return (
@@ -117,10 +117,10 @@ export default function Projects() {
               <img src={fig.src} alt={t(fig.alt)} className="max-h-[74vh] w-auto" />
               <figcaption className="mt-3 flex items-center gap-3 text-sm text-[#5E6457]">
                 {box.figs.length > 1 && <span className="flex shrink-0 gap-1">
-                  <button onClick={() => step(-1)} aria-label={t({ fr: 'Visuel précédent', en: 'Previous visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FBE1EC]"><ChevronLeft size={16} /></button>
-                  <button onClick={() => step(1)} aria-label={t({ fr: 'Visuel suivant', en: 'Next visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FBE1EC]"><ChevronRight size={16} /></button>
+                  <button onClick={() => step(-1)} aria-label={t({ fr: 'Visuel précédent', en: 'Previous visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FFDCEA]"><ChevronLeft size={16} /></button>
+                  <button onClick={() => step(1)} aria-label={t({ fr: 'Visuel suivant', en: 'Next visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FFDCEA]"><ChevronRight size={16} /></button>
                 </span>}
-                <span>{box.figs.length > 1 && <b className="mr-2 text-[#B8326B]">{box.i + 1}/{box.figs.length}</b>}{t(fig.caption)}</span>
+                <span>{box.figs.length > 1 && <b className="mr-2 text-[#C8175F]">{box.i + 1}/{box.figs.length}</b>}{t(fig.caption)}</span>
               </figcaption>
             </motion.figure>
           </motion.div>)}
