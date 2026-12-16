@@ -1,5 +1,6 @@
-import { motion } from 'motion/react'
-import { Sprout, Droplets, Sun, Wifi, GraduationCap, Handshake, Wrench, Users } from 'lucide-react'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Sprout, Droplets, Sun, Wifi, GraduationCap, Handshake, Wrench, Users, Target, ChevronDown } from 'lucide-react'
 import { useT, type Bi } from '../i18n'
 import Reveal from './Reveal'
 
@@ -30,7 +31,7 @@ function Farm() {
 const list = (items: Bi[], t: (b: Bi) => string, mark = '•') => <ul className="mt-3 space-y-2 text-sm">{items.map((x) => <li key={x.fr} className="flex gap-2"><span className="text-[#4ADE80]">{mark}</span>{t(x)}</li>)}</ul>
 
 export default function AgriNova() {
-  const t = useT()
+  const t = useT(); const [more, setMore] = useState(false)
   const card = 'rounded-2xl border border-white/10 bg-[#0B2E22]/90 p-6 text-[#ECFDF5] shadow-lg shadow-[#082016]/20 ring-1 ring-inset ring-[#4ADE80]/10 backdrop-blur-md'
   const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
   const item = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }
@@ -49,35 +50,53 @@ export default function AgriNova() {
             <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[#4ADE80]">{t({ fr: 'Initiative · Étude de cas', en: 'Initiative · Case study' })}</p>
             <h2 className="font-display text-5xl md:text-7xl">Agri<span className="italic text-[#4ADE80]">Nova</span></h2>
             <p className="mt-4 font-display text-xl italic md:text-2xl">{t({ fr: 'Fermes verticales intelligentes et agriculture urbaine durable au Sénégal.', en: 'Smart vertical farming and sustainable urban agriculture in Senegal.' })}</p>
-            <p className="mt-4 max-w-lg opacity-80">{t({ fr: 'Une initiative pour concevoir, installer et entretenir des fermes verticales intelligentes, et former celles et ceux qui veulent cultiver de façon moderne, écologique et économe en espace.', en: 'An initiative to design, install and maintain smart vertical farms, and to train people who want to grow food in a modern, ecological and space-saving way.' })}</p>
-            <p className="mt-4 text-xs opacity-60">{t({ fr: 'Présentation du concept et de l’ambition. Schéma conceptuel illustratif, pas une installation réelle.', en: 'Presentation of the concept and ambition. Illustrative conceptual schema, not an existing installation.' })}</p>
+            <p className="mt-4 text-xs opacity-60">{t({ fr: 'Concept · schéma illustratif, pas une installation réelle.', en: 'Concept · illustrative schema, not a real installation.' })}</p>
           </Reveal>
           <Reveal delay={0.15}><Farm /></Reveal>
         </div>
       </div>
 
+      {/* L'essentiel en 3 micro-cartes ; le détail s'ouvre avec « Voir plus » */}
+      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+        {[
+          { Icon: Droplets, h: { fr: 'Enjeu', en: 'Challenge' }, p: { fr: 'Moins de terres cultivables en ville, sécurité alimentaire menacée.', en: 'Less arable land in cities, food security at risk.' } },
+          { Icon: Sun, h: { fr: 'Solution', en: 'Solution' }, p: { fr: 'Fermes verticales connectées, économes en espace et en eau.', en: 'Connected vertical farms that save space and water.' } },
+          { Icon: Target, h: { fr: 'Ambition', en: 'Ambition' }, p: { fr: 'Concevoir, installer, entretenir et former partout au Sénégal.', en: 'Design, install, maintain and train across Senegal.' } },
+        ].map(({ Icon, h, p }) => <li key={h.en} className={card}><p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4ADE80]"><Icon size={16} />{t(h)}</p><p className="mt-2 text-sm opacity-90">{t(p)}</p></li>)}
+      </ul>
+      <div className="mt-4 text-center">
+        <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} aria-controls="agrinova-more"
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-card/80 px-5 py-2 text-sm font-semibold text-ink transition-colors hover:border-rose hover:text-rose">
+          {more ? t({ fr: 'Voir moins', en: 'Show less' }) : t({ fr: 'Voir plus', en: 'Show more' })}
+          <ChevronDown size={16} className={`transition-transform ${more ? 'rotate-180' : ''}`} />
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {more && <motion.div id="agrinova-more" key="more" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35 }} className="overflow-hidden">
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Reveal className={card}><Droplets className="text-[#4ADE80]" /><h3 className="mt-2 font-display text-2xl">{t({ fr: 'Les enjeux', en: 'The challenges' })}</h3>
-          {list([{ fr: 'Raréfaction des terres cultivables en milieu urbain', en: 'Scarcity of arable land in cities' }, { fr: 'Sécurité alimentaire', en: 'Food security' }, { fr: 'Effets du changement climatique', en: 'Effects of climate change' }, { fr: 'Besoin de méthodes plus économes en ressources', en: 'Need for more resource-efficient methods' }, { fr: 'Accès difficile aux technologies agricoles modernes', en: 'Limited access to modern agricultural technology' }], t, '✕')}</Reveal>
-        <Reveal delay={0.1} className={card}><Sun className="text-[#FDE047]" /><h3 className="mt-2 font-display text-2xl">{t({ fr: 'La solution', en: 'The solution' })}</h3>
+        <div className={card}><Droplets className="text-[#4ADE80]" /><h3 className="mt-2 font-display text-2xl">{t({ fr: 'Les enjeux', en: 'The challenges' })}</h3>
+          {list([{ fr: 'Raréfaction des terres cultivables en milieu urbain', en: 'Scarcity of arable land in cities' }, { fr: 'Sécurité alimentaire', en: 'Food security' }, { fr: 'Effets du changement climatique', en: 'Effects of climate change' }, { fr: 'Besoin de méthodes plus économes en ressources', en: 'Need for more resource-efficient methods' }, { fr: 'Accès difficile aux technologies agricoles modernes', en: 'Limited access to modern agricultural technology' }], t, '✕')}</div>
+        <div className={card}><Sun className="text-[#FDE047]" /><h3 className="mt-2 font-display text-2xl">{t({ fr: 'La solution', en: 'The solution' })}</h3>
           <p className="mt-3 text-sm opacity-80">{t({ fr: 'Produire des fruits et légumes frais de manière optimisée, en exploitant intelligemment l’espace disponible, pour une agriculture urbaine plus durable.', en: 'Produce fresh fruit and vegetables efficiently, making smart use of available space, for more sustainable urban agriculture.' })}</p>
-          <p className="mt-3 text-sm opacity-80">{t({ fr: 'Méthodes de culture modernes et écologiques, promues auprès de profils variés.', en: 'Modern, ecological growing methods, promoted to a wide range of people.' })}</p></Reveal>
+          <p className="mt-3 text-sm opacity-80">{t({ fr: 'Méthodes de culture modernes et écologiques, promues auprès de profils variés.', en: 'Modern, ecological growing methods, promoted to a wide range of people.' })}</p></div>
       </div>
 
-      <motion.ol variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.ol variants={stagger} initial="hidden" animate="show" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map(({ Icon, h, p }) => <motion.li key={h.en} variants={item} whileHover={{ y: -4 }} className={card}><Icon className="text-[#4ADE80]" size={22} /><h4 className="mt-2 font-display text-xl">{t(h)}</h4><p className="mt-1 text-sm opacity-75">{t(p)}</p></motion.li>)}
       </motion.ol>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Reveal className={card}><h3 className="font-display text-2xl">Impact &amp; Sustainability</h3>
+        <div className={card}><h3 className="font-display text-2xl">{t({ fr: 'Impact & durabilité', en: 'Impact & sustainability' })}</h3>
           {list([{ fr: 'Agriculture adaptée aux villes, sur peu d’espace', en: 'Agriculture adapted to cities, using little space' }, { fr: 'Culture pensée pour économiser les ressources', en: 'Growing designed to save resources' }, { fr: 'Fruits et légumes frais produits localement', en: 'Fresh fruit and vegetables produced locally' }, { fr: 'Transmission de savoir-faire par la formation', en: 'Know-how shared through training' }, { fr: 'Contribution à l’autosuffisance alimentaire', en: 'Contribution to food self-sufficiency' }], t, '✦')}
-          <p className="mt-3 text-xs opacity-60">{t({ fr: 'Objectifs visés, sans chiffres de production ni résultats annoncés.', en: 'Intended goals, with no production figures or announced results.' })}</p></Reveal>
-        <Reveal delay={0.1} className={card}><h3 className="font-display text-2xl">Business Model &amp; {t({ fr: 'Perspectives', en: 'Perspectives' })}</h3>
+          <p className="mt-3 text-xs opacity-60">{t({ fr: 'Objectifs visés, sans chiffres de production ni résultats annoncés.', en: 'Intended goals, with no production figures or announced results.' })}</p></div>
+        <div className={card}><h3 className="font-display text-2xl">{t({ fr: 'Modèle économique & perspectives', en: 'Business model & outlook' })}</h3>
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
             {[{ Icon: Handshake, x: { fr: 'Partenariats stratégiques visés', en: 'Targeted strategic partnerships' } }, { Icon: GraduationCap, x: { fr: 'Modules de formation tous niveaux', en: 'Training modules for all levels' } }, { Icon: Wrench, x: { fr: 'Accompagnement technique continu', en: 'Continuous technical support' } }, { Icon: Users, x: { fr: 'Équipe pluridisciplinaire : agriculture, technologie, logistique, formation', en: 'Multidisciplinary team: agriculture, technology, logistics, training' } }].map(({ Icon, x }) => <div key={x.en} className="rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-md"><Icon size={18} className="mb-1 text-[#4ADE80]" />{t(x)}</div>)}
           </div>
-          <p className="mt-4 text-sm opacity-80">{t({ fr: 'Ambition : contribuer à la transformation durable du paysage agricole sénégalais et soutenir l’autosuffisance alimentaire.', en: 'Ambition: contribute to the sustainable transformation of Senegal’s agricultural landscape and support food self-sufficiency.' })}</p></Reveal>
+          <p className="mt-4 text-sm opacity-80">{t({ fr: 'Ambition : contribuer à la transformation durable du paysage agricole sénégalais et soutenir l’autosuffisance alimentaire.', en: 'Ambition: contribute to the sustainable transformation of Senegal’s agricultural landscape and support food self-sufficiency.' })}</p></div>
       </div>
+        </motion.div>}
+      </AnimatePresence>
     </section>
   )
 }
