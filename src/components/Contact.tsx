@@ -58,7 +58,7 @@ export default function Contact() {
           <label className="grid gap-1 text-sm">{t({ fr: 'Nom', en: 'Name' })}<input className={inp} name="nom" autoComplete="name" required /></label>
           <label className="grid gap-1 text-sm">Email<input className={inp} name="mail" type="email" autoComplete="email" required /></label>
           <label className="grid gap-1 text-sm">Message<textarea className={inp} name="texte" rows={5} required /></label>
-          <button disabled={st.kind === 'sending'} className="inline-flex items-center justify-center gap-2 rounded-full bg-em px-6 py-3 font-bold text-white dark:text-[#10140D] hover:brightness-110 disabled:opacity-60" type="submit">
+          <button disabled={st.kind === 'sending'} className="inline-flex items-center justify-center gap-2 rounded-full bg-em px-6 py-3 font-bold text-white dark:text-[#0F0A14] hover:brightness-110 disabled:opacity-60" type="submit">
             {st.kind === 'sending' ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}{st.kind === 'sending' ? t({ fr: 'Envoi…', en: 'Sending…' }) : t({ fr: 'Envoyer', en: 'Send' })}
           </button>
           <p role="status" className={`min-h-6 text-sm ${st.kind === 'ok' ? 'text-em' : st.kind === 'error' ? 'text-orange-700 dark:text-orange-400' : 'text-mut'}`}>{st.msg ? t(st.msg) : ''}</p>

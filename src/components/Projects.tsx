@@ -16,8 +16,8 @@ type Open = (figs: Figure[], i?: number) => void
 function Shot({ fig, onOpen }: { fig: Figure; onOpen: () => void }) {
   const t = useT()
   return (
-    <button type="button" onClick={onOpen} aria-label={t({ fr: 'Agrandir : ', en: 'Enlarge: ' }) + t(fig.alt)} className="group mb-4 block w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white text-left dark:border-white/10">
-      <span aria-hidden className="flex items-center gap-1.5 border-b border-line bg-rose-soft px-3 py-2 dark:border-white/10">
+    <button type="button" onClick={onOpen} aria-label={t({ fr: 'Agrandir : ', en: 'Enlarge: ' }) + t(fig.alt)} className="group mb-4 block w-full overflow-hidden rounded-xl border border-line bg-white text-left">
+      <span aria-hidden className="flex items-center gap-1.5 border-b border-line bg-rose-soft px-3 py-2">
         {['bg-rose-fill/80', 'bg-[#F3A2C4]', 'bg-em-soft'].map((c) => <span key={c} className={`h-2 w-2 rounded-full ${c}`} />)}
       </span>
       <span className="relative block aspect-video overflow-hidden">
@@ -39,7 +39,7 @@ function Btn({ href, onClick, children }: { href?: string; onClick?: () => void;
 function Card({ p, onOpen }: { p: Project; onOpen: Open }) {
   const t = useT(); const c = CAT_UI[p.cat]
   const figs = [p.fig, ...(p.more ?? [])].filter((x): x is Figure => !!x)
-  const icons = p.tech.filter(hasTech), plain = p.tech.filter((x) => !hasTech(x))
+  const tags = p.tech.slice(0, 3), icons = tags.filter(hasTech), plain = tags.filter((x) => !hasTech(x)) // 3 technos max par carte
   return (
     <motion.article layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} whileHover={{ y: -4 }}
       className={`${GLASS} flex flex-col rounded-2xl p-5 transition-colors hover:border-rose/50`}>
@@ -52,10 +52,10 @@ function Card({ p, onOpen }: { p: Project; onOpen: Open }) {
       {p.highlight && <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-rose-soft px-2.5 py-1 text-xs font-semibold text-rose"><Star size={12} className="shrink-0 fill-current" />{t(p.highlight)}</p>}
       <p className="mt-2 flex-1 text-sm leading-relaxed text-mut">{t(p.desc)}</p>
       <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label={t({ fr: 'Technologies', en: 'Technologies' })}>
-        {icons.map((x) => <li key={x} title={x} className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200/80 bg-card dark:border-white/10"><TechIcon name={x} size={16} /><span className="sr-only">{x}</span></li>)}
-        {plain.map((x) => <li key={x} className="rounded-lg border border-slate-200/80 px-2 py-1 text-[11px] text-mut dark:border-white/10">{x}</li>)}
+        {icons.map((x) => <li key={x} title={x} className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-card"><TechIcon name={x} size={16} /><span className="sr-only">{x}</span></li>)}
+        {plain.map((x) => <li key={x} className="rounded-lg border border-line px-2 py-1 text-[11px] text-mut">{x}</li>)}
       </ul>
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-4 dark:border-white/10">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
         {p.repo && <Btn href={p.repo}><Github size={14} />{t({ fr: 'Code', en: 'Code' })}</Btn>}
         {p.demo && <Btn href={p.demo}><ExternalLink size={14} />{t({ fr: 'Démo', en: 'Live demo' })}</Btn>}
         {figs.length > 0 && <Btn onClick={() => onOpen(figs, 0)}><Images size={14} />{figs.length > 1 ? t({ fr: `Captures (${figs.length})`, en: `Screenshots (${figs.length})` }) : t({ fr: 'Capture', en: 'Screenshot' })}</Btn>}
@@ -81,7 +81,7 @@ export default function Projects() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
   }, [box])
   const chip = 'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition-colors'
-  const on = 'border-rose-fill bg-rose-fill text-white font-semibold shadow-sm shadow-rose-fill/30', off = 'border-slate-300/80 hover:border-rose dark:border-white/15'
+  const on = 'border-rose-fill bg-rose-fill text-white dark:text-[#1E1024] font-semibold shadow-sm shadow-rose-fill/30', off = 'border-slate-300/80 hover:border-rose dark:border-white/15'
   const label = 'mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-mut'
   const fig = box?.figs[box.i]
   return (
@@ -111,16 +111,16 @@ export default function Projects() {
       <AnimatePresence>
         {box && fig && (
           <motion.div role="dialog" aria-modal="true" aria-label={t(fig.alt)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setBox(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#10140D]/85 p-4 backdrop-blur-sm">
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0A14]/85 p-4 backdrop-blur-sm">
             <motion.figure initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="relative max-h-full max-w-5xl overflow-auto rounded-2xl bg-white p-4">
-              <button autoFocus onClick={() => setBox(null)} aria-label={t({ fr: 'Fermer', en: 'Close' })} className="absolute right-3 top-3 z-10 rounded-full bg-[#1F2A1A] p-2 text-white"><X size={16} /></button>
+              <button autoFocus onClick={() => setBox(null)} aria-label={t({ fr: 'Fermer', en: 'Close' })} className="absolute right-3 top-3 z-10 rounded-full bg-[#1E1024] p-2 text-white"><X size={16} /></button>
               <img src={fig.src} alt={t(fig.alt)} className="max-h-[74vh] w-auto" />
-              <figcaption className="mt-3 flex items-center gap-3 text-sm text-[#5E6457]">
+              <figcaption className="mt-3 flex items-center gap-3 text-sm text-[#64536B]">
                 {box.figs.length > 1 && <span className="flex shrink-0 gap-1">
-                  <button onClick={() => step(-1)} aria-label={t({ fr: 'Visuel précédent', en: 'Previous visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FFDCEA]"><ChevronLeft size={16} /></button>
-                  <button onClick={() => step(1)} aria-label={t({ fr: 'Visuel suivant', en: 'Next visual' })} className="rounded-full border border-[#E8DDD0] p-1.5 hover:bg-[#FFDCEA]"><ChevronRight size={16} /></button>
+                  <button onClick={() => step(-1)} aria-label={t({ fr: 'Visuel précédent', en: 'Previous visual' })} className="rounded-full border border-[#FCE7F3] p-1.5 hover:bg-[#FCE7F3]"><ChevronLeft size={16} /></button>
+                  <button onClick={() => step(1)} aria-label={t({ fr: 'Visuel suivant', en: 'Next visual' })} className="rounded-full border border-[#FCE7F3] p-1.5 hover:bg-[#FCE7F3]"><ChevronRight size={16} /></button>
                 </span>}
-                <span>{box.figs.length > 1 && <b className="mr-2 text-[#C8175F]">{box.i + 1}/{box.figs.length}</b>}{t(fig.caption)}</span>
+                <span>{box.figs.length > 1 && <b className="mr-2 text-[#DB2777]">{box.i + 1}/{box.figs.length}</b>}{t(fig.caption)}</span>
               </figcaption>
             </motion.figure>
           </motion.div>)}
