@@ -15,7 +15,9 @@ export default function Journey() {
           </Reveal>))}
       </ol>
       <Reveal className="mt-12 max-w-2xl"><h3 className="font-display text-3xl">{t({ fr: 'Au-delà du code', en: 'Beyond code' })}</h3>
-        <p className="mt-3 text-mut">{t({ fr: 'Apprentissage continu, innovation technologique en Afrique, langues locales et IA, résolution de problèmes concrets. Côté création, je conçois aussi des visuels et des sites (Zeyfawa Design) : un atout pour rendre mes outils data lisibles. Hors écran : lecture, cinéma, natation et arts visuels.', en: 'Continuous learning, technology innovation in Africa, local languages and AI, solving concrete problems. On the creative side, I also design visuals and websites (Zeyfawa Design): an asset for making my data tools easy to read. Away from the screen: reading, cinema, swimming and visual arts.' })}</p></Reveal>
+        <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+          {[{ fr: 'IA & langues locales', en: 'AI & local languages' }, { fr: 'Tech en Afrique', en: 'Tech in Africa' }, { fr: 'Design · Zeyfawa Design', en: 'Design · Zeyfawa Design' }, { fr: 'Lecture', en: 'Reading' }, { fr: 'Cinéma', en: 'Cinema' }, { fr: 'Natation', en: 'Swimming' }, { fr: 'Arts visuels', en: 'Visual arts' }].map((x) => <li key={x.en} className="rounded-full border border-line bg-card/80 px-3 py-1.5">{t(x)}</li>)}
+        </ul></Reveal>
     </Section>
   )
 }
